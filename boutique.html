@@ -13,23 +13,23 @@
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Teko:wght@600&family=Rajdhani:wght@600&family=Montserrat:wght@600&family=Barlow:wght@400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=3">
-<link rel="stylesheet" href="assets/css/boutique.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/boutique.css?v=6">
 <script src="https://js.tebex.io/v/1.js"></script>
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
-<header class="site-nav">
-  <a href="index.html" class="site-logo"><img src="assets/img/logo.webp" alt=""><span>PaladinsRP</span></a>
-  <nav class="site-liens" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="lore.html">Le lore</a><a href="serveur.html">Le serveur</a><a href="boutique.html" aria-current=page>Boutique</a><a href="reglement.html">Règlement</a></nav>
+<header class="site-nav"><div class="nav-in">
+  <a href="index.html" class="site-logo"><img src="assets/img/logo.webp" alt=""><span>Paladins<b>RP</b></span></a>
+  <nav class="site-liens" id="menu" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="lore.html">Le lore</a><a href="serveur.html">Le serveur</a><a href="boutique.html" aria-current=page>Boutique</a><a href="reglement.html">Règlement</a><a href="https://discord.gg/paladinsrp" target="_blank" rel="noopener" class="btn btn-p btn-petit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.7 19.7 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.6 19.6 0 0 0 6-3c.5-5.2-.8-9.8-3.6-13.8ZM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Discord</a></nav>
   <button class="panier-btn" id="panierBtn" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.7a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3" fill="currentColor"/><circle cx="17.5" cy="20" r="1.3" fill="currentColor"/></svg><span class="panier-nb" id="panierNb" hidden>0</span></button>
-  <button class="burger" aria-expanded="false" aria-label="Ouvrir le menu">MENU</button>
-</header>
+  <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+</div></header>
 <main id="contenu">
 
-<section class="page-tete boutique-tete">
-  <div class="c">
+<section class="page-tete boutique-tete"><div class="page-fond" aria-hidden="true"><img src="assets/img/banque-carte.webp" alt=""></div>
+  <div class="c"><nav class="fil" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>Boutique</span></nav>
     <p class="sur">Boutique officielle</p>
     <h1>Paladins<br>Coins</h1>
     <p class="slogan">Ta ville, ton style.</p>
@@ -154,12 +154,16 @@
 <div class="toast" id="toast" hidden role="status"></div>
 
 <footer class="pied">
-  <nav aria-label="Pied de page"><a href="lore.html">Le lore</a><a href="serveur.html">Le serveur</a><a href="boutique.html">Boutique</a><a href="reglement.html">Règlement</a><a href="https://discord.gg/paladinsrp" target="_blank" rel="noopener">Discord</a><a href="https://checkout.tebex.io/terms" target="_blank" rel="noopener">CGV Tebex</a></nav>
-  <p>Paiements gérés par Tebex. PaladinsRP n'est affilié ni à Rockstar Games ni à Take-Two Interactive.</p>
+  <div class="pied-haut">
+    <div class="pied-marque"><a href="index.html" class="site-logo"><img src="assets/img/logo.webp" alt=""><span>Paladins<b>RP</b></span></a><p>Serveur GTA RP français. Accès libre, mentalité whitelist. Au Sud du mur, tout s'achète.</p><a class="btn btn-p btn-petit" href="https://discord.gg/paladinsrp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.7 19.7 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.6 19.6 0 0 0 6-3c.5-5.2-.8-9.8-3.6-13.8ZM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Rejoindre le Discord</a></div>
+    <nav class="pied-col" aria-label="Découvrir"><h4>Découvrir</h4><a href="index.html">Accueil</a><a href="lore.html">Le lore</a><a href="serveur.html">Le serveur</a></nav>
+    <nav class="pied-col" aria-label="Communauté"><h4>Communauté</h4><a href="boutique.html">Boutique</a><a href="reglement.html">Règlement</a><a href="https://discord.gg/paladinsrp" target="_blank" rel="noopener">Discord</a></nav>
+  </div>
+  <div class="pied-bas"><p>© 2026 PaladinsRP. Tous droits réservés.</p><p>PaladinsRP n'est affilié ni à Rockstar Games ni à Take-Two Interactive.</p></div>
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="assets/js/main.js?v=2"></script>
+<script src="assets/js/main.js?v=4"></script>
 <script src="assets/js/boutique.js?v=6"></script>
 </body>
 </html>

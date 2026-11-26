@@ -13,42 +13,93 @@
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Teko:wght@600&family=Rajdhani:wght@600&family=Montserrat:wght@600&family=Barlow:wght@400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
-<header class="site-nav">
-  <a href="index.html" class="site-logo"><img src="assets/img/logo.webp" alt=""><span>PaladinsRP</span></a>
-  <nav class="site-liens" aria-label="Navigation principale"><a href="index.html" aria-current=page>Accueil</a><a href="lore.html">Le lore</a><a href="serveur.html">Le serveur</a><a href="boutique.html">Boutique</a><a href="reglement.html">Règlement</a></nav>
-  <a href="https://discord.gg/paladinsrp" target="_blank" rel="noopener" class="btn btn-p btn-petit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.7 19.7 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.6 19.6 0 0 0 6-3c.5-5.2-.8-9.8-3.6-13.8ZM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Discord</a>
-  <button class="burger" aria-expanded="false" aria-label="Ouvrir le menu">MENU</button>
-</header>
+<header class="site-nav"><div class="nav-in">
+  <a href="index.html" class="site-logo"><img src="assets/img/logo.webp" alt=""><span>Paladins<b>RP</b></span></a>
+  <nav class="site-liens" id="menu" aria-label="Navigation principale"><a href="index.html" aria-current=page>Accueil</a><a href="lore.html">Le lore</a><a href="serveur.html">Le serveur</a><a href="boutique.html">Boutique</a><a href="reglement.html">Règlement</a><a href="https://discord.gg/paladinsrp" target="_blank" rel="noopener" class="btn btn-p btn-petit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.7 19.7 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.6 19.6 0 0 0 6-3c.5-5.2-.8-9.8-3.6-13.8ZM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Discord</a></nav>
+  <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+</div></header>
 <main id="contenu">
 <section class="hero">
 <div class="hero-lumiere" aria-hidden="true"></div>
+<div class="hero-fond" aria-hidden="true"><img class="g" src="assets/img/perso-gauche.webp" alt=""><img class="d" src="assets/img/perso-droite.webp" alt=""></div>
 <canvas id="poussiere" aria-hidden="true"></canvas>
-<div class="hero-sol" aria-hidden="true"></div>
-<div class="hero-ligne" aria-hidden="true"></div>
 <div class="hero-c">
-<img class="hero-logo" src="assets/img/logo.webp" alt="Logo PaladinsRP">
-<p class="sur">Serveur GTA RP français · Saison 1</p>
-<h1><span>Au Sud du mur, tout s'achète.</span><em>Même ta liberté.</em></h1>
-<p class="lead">Los Santos appartient à une corporation, un mur coupe l'État en deux et ton avenir dépend d'une carte.</p>
-<div class="actions"><a class="btn btn-p" href="https://discord.gg/paladinsrp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.7 19.7 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.6 19.6 0 0 0 6-3c.5-5.2-.8-9.8-3.6-13.8ZM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Rejoindre le Discord</a><a class="btn btn-s" href="lore.html">Découvrir le lore</a></div>
+<div class="hero-logo-w"><img class="hero-logo" src="assets/img/logo.webp" alt="Logo PaladinsRP"></div>
+<p class="sur">Le serveur GTA RP français</p>
+<h1>Paladins <em>RP</em></h1>
+<p class="lead">Une ville vivante, des services publics actifs, des entreprises à reprendre et un pôle illégal structuré. <strong>Ton histoire commence à Los Santos.</strong></p>
+<div class="actions"><a class="btn btn-p" href="https://cfx.re/join/5oodg36"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>Rejoindre le serveur</a><a class="btn btn-s" href="https://discord.gg/paladinsrp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.7 19.7 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.6 19.6 0 0 0 6-3c.5-5.2-.8-9.8-3.6-13.8ZM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Rejoindre Discord</a></div>
 </div>
-<p class="defiler" aria-hidden="true">Défiler</p>
+<span class="defiler" aria-hidden="true"></span>
+<div class="hero-stats"><ul>
+<li><b data-compte="76000" data-suffixe="+">76 000+</b><span>lignes de code</span></li>
+<li><b data-compte="60">60</b><span>systèmes maison</span></li>
+<li><b data-compte="250">250</b><span>ressources</span></li>
+<li><b>Libre</b><span>accès, mentalité WL</span></li>
+</ul></div>
 </section>
-<section class="manifeste"><p data-mots>Ici, l'accès est <b>libre.</b> La mentalité, elle, reste celle d'une <b>whitelist.</b> Pas de dossier à remplir. Juste un vrai <b>respect du RP.</b></p></section>
-<section class="section"><div class="c">
-<div class="tete" data-rv><p class="sur">PaladinsRP</p><h2>Ce qui fait <em>la différence</em></h2></div>
-<div class="piliers" data-rv-groupe>
-<article class="pilier"><span>01</span><h3>Une mentalité</h3><p>Tout le monde peut entrer, tout le monde doit jouer le jeu. C'est ce qui garde les scènes crédibles.</p><a class="lien" href="serveur.html">Notre vision</a></article>
-<article class="pilier"><span>02</span><h3>Du sur-mesure</h3><p>Banque, CarPlay, menu staff, mécano : une grande partie de la ville a été développée pour nous.</p><a class="lien" href="serveur.html#sur-mesure">Les systèmes</a></article>
-<article class="pilier"><span>03</span><h3>Un univers</h3><p>Le Groupe Hélios, le Rempart, les Paladins. Un lore fort, mais jamais obligatoire pour jouer.</p><a class="lien" href="lore.html">Le lore</a></article>
-</div></div></section>
+
+<section class="section rel" id="univers">
+<div class="halo" style="left:-25%;top:5%" aria-hidden="true"></div>
+<div class="c split">
+<div>
+<p class="sur trait" data-rv>L'univers</p>
+<h2 data-rv>Une ville coupée <em>en deux</em></h2>
+<p class="lead" data-rv>Le Groupe Hélios a racheté Los Santos. Au Nord, ceux qui possèdent. Au Sud du Rempart, ceux qui survivent. Entre les deux, les Paladins, et toi.</p>
+<ul class="coches" data-rv-groupe>
+<li>Un lore fort, mais jamais obligatoire pour jouer</li>
+<li>Trois Cartes de résidence, trois façons de vivre la ville</li>
+<li>Des factions, des événements et une histoire qui avance chaque saison</li>
+</ul>
+<a class="lien" href="lore.html" data-rv>Découvrir le lore</a>
+</div>
+<figure class="cadre carte" data-rv><img src="assets/img/lore/carte.webp" alt="Carte de Los Santos coupée par le Rempart" loading="lazy"><figcaption>Le Rempart</figcaption></figure>
+</div>
+</section>
+
+<section class="section" style="padding-top:0">
+<div class="c">
+<div class="tete-ligne">
+<div><p class="sur trait" data-rv>Pourquoi PaladinsRP</p><h2 data-rv>Ce qui fait <em>la différence</em></h2></div>
+<p class="lead" data-rv>Des systèmes développés pour nous, une ville ouverte à tous et une vraie exigence sur le RP.</p>
+</div>
+<div class="atouts" data-rv-groupe>
+<article class="atout"><div class="atout-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V7a5 5 0 0 1 9.9-1"/><rect x="4" y="11" width="16" height="10" rx="1"/></svg></div><h3>Accès libre</h3><p>Pas de candidature ni d'entretien. Tout le monde peut entrer, tout le monde doit jouer le jeu.</p></article>
+<article class="atout"><div class="atout-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div><h3>Codé sur mesure</h3><p>CarPlay, banque, menu staff, mécano : une grande partie de la ville a été développée pour nous.</p></article>
+<article class="atout"><div class="atout-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/></svg></div><h3>Un univers fort</h3><p>Le Groupe Hélios, le Rempart, les Paladins. Un décor qui donne du poids à chaque scène.</p></article>
+<article class="atout"><div class="atout-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="1.5"/><path d="M3 10h18M7 15h4"/></svg></div><h3>Une vraie économie</h3><p>Compte, carte à ton nom, Fleeca, Pacific et Paleto : chaque dollar se gagne et chaque achat compte.</p></article>
+<article class="atout"><div class="atout-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div><h3>Pôle illégal</h3><p>Gangs gérés en jeu, braquages d'ATM, Dark Web et tags : des scènes intenses, avec des règles claires.</p></article>
+<article class="atout"><div class="atout-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5.5 6.5-5.5s5.7 2.1 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.5.8 2.6 2.6 3 5.2"/></svg></div><h3>Staff à l'écoute</h3><p>Un menu maison pour traiter les reports, suivre l'historique et garder la trace de chaque action.</p></article>
+</div>
+</div>
+</section>
+
+<section class="galerie" aria-label="Aperçu en images"><div class="galerie-piste">
+<figure><img src="assets/img/carplay-accueil.webp" alt="CarPlay" loading="lazy"><figcaption>CarPlay</figcaption></figure>
+<figure><img src="assets/img/banque-distributeur.webp" alt="Banque Fleeca" loading="lazy"><figcaption>Banque Fleeca</figcaption></figure>
+<figure><img src="assets/img/atm-hack.webp" alt="Braquage d'ATM" loading="lazy"><figcaption>Braquage d'ATM</figcaption></figure>
+<figure><img src="assets/img/menu-admin.webp" alt="Menu staff" loading="lazy"><figcaption>Menu staff</figcaption></figure>
+<figure><img src="assets/img/banque-carte.webp" alt="Paladins Bank" loading="lazy"><figcaption>Paladins Bank</figcaption></figure>
+<figure><img src="assets/img/carplay-carte.webp" alt="GPS CarPlay" loading="lazy"><figcaption>GPS CarPlay</figcaption></figure>
+<figure><img src="assets/img/weazel.webp" alt="Weazel News" loading="lazy"><figcaption>Weazel News</figcaption></figure>
+<figure><img src="assets/img/loadscreen.webp" alt="Saison 1" loading="lazy"><figcaption>Saison 1</figcaption></figure>
+<figure aria-hidden="true"><img src="assets/img/carplay-accueil.webp" alt="" loading="lazy"><figcaption>CarPlay</figcaption></figure>
+<figure aria-hidden="true"><img src="assets/img/banque-distributeur.webp" alt="" loading="lazy"><figcaption>Banque Fleeca</figcaption></figure>
+<figure aria-hidden="true"><img src="assets/img/atm-hack.webp" alt="" loading="lazy"><figcaption>Braquage d'ATM</figcaption></figure>
+<figure aria-hidden="true"><img src="assets/img/menu-admin.webp" alt="" loading="lazy"><figcaption>Menu staff</figcaption></figure>
+<figure aria-hidden="true"><img src="assets/img/banque-carte.webp" alt="" loading="lazy"><figcaption>Paladins Bank</figcaption></figure>
+<figure aria-hidden="true"><img src="assets/img/carplay-carte.webp" alt="" loading="lazy"><figcaption>GPS CarPlay</figcaption></figure>
+<figure aria-hidden="true"><img src="assets/img/weazel.webp" alt="" loading="lazy"><figcaption>Weazel News</figcaption></figure>
+<figure aria-hidden="true"><img src="assets/img/loadscreen.webp" alt="" loading="lazy"><figcaption>Saison 1</figcaption></figure>
+</div></section>
+
 <section class="section cartes-scene"><div class="c">
-<div class="tete" data-rv><p class="sur">Le choix qui compte</p><h2>Ton avenir dépend <em>de ta Carte</em></h2><p class="lead">Rien n'est interdit, tout a des conséquences. Ta Carte change seulement ce que tu risques.</p></div>
+<div class="tete" data-rv><p class="sur trait">Le choix qui compte</p><h2>Ton avenir dépend <em>de ta Carte</em></h2><p class="lead">Rien n'est interdit, tout a des conséquences. Ta Carte change seulement ce que tu risques.</p></div>
 <div class="cartes-3">
 <figure><img src="assets/img/lore/carte_doree.webp" alt="Carte de résidence Dorée" loading="lazy"><figcaption>Carte Dorée<small>Le résident : il possède et a tout à perdre.</small></figcaption></figure>
 <figure><img src="assets/img/lore/carte_grise.webp" alt="Carte de résidence Grise" loading="lazy"><figcaption>Carte Grise<small>Le travailleur : un pied dans chaque monde.</small></figcaption></figure>
@@ -56,17 +107,27 @@
 </div>
 <a class="lien" href="lore.html#carte">Comparer les Cartes</a>
 </div></section>
-<section class="affiches" aria-label="Affiches de propagande d'Hélios"><div class="affiches-rail">
-<img src="assets/img/lore/aff1.webp" alt="" loading="lazy"><img src="assets/img/lore/aff3.webp" alt="" loading="lazy"><img src="assets/img/lore/aff2.webp" alt="" loading="lazy"><img src="assets/img/lore/aff4.webp" alt="" loading="lazy"><img src="assets/img/lore/aff5.webp" alt="" loading="lazy"><img src="assets/img/lore/aff6.webp" alt="" loading="lazy">
-</div></section>
-<section class="appel"><div data-rv><h2>Bienvenue <em>au Sud.</em></h2><p class="lead">Rejoins le Discord pour suivre l'ouverture de la ville et préparer ton arrivée.</p><div class="actions"><a class="btn btn-p" href="https://discord.gg/paladinsrp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.7 19.7 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.6 19.6 0 0 0 6-3c.5-5.2-.8-9.8-3.6-13.8ZM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Rejoindre le Discord</a></div></div></section>
+
+<section class="duo" aria-label="Aller plus loin">
+<a class="duo-item" href="serveur.html" data-rv><img src="assets/img/carplay-accueil.webp" alt="" loading="lazy"><p class="sur">60<small>systèmes maison</small></p><h3>Le serveur</h3><p>Notre vision et tout ce qu'on a développé pour la ville.</p><span class="lien">Voir le serveur</span></a>
+<a class="duo-item" href="boutique.html" data-rv><img src="assets/img/banque-carte.webp" alt="" loading="lazy"><p class="sur">4<small>packs + grades VIP</small></p><h3>La boutique</h3><p>Soutiens le serveur et débloque ce qui te ressemble.</p><span class="lien">Voir la boutique</span></a>
+</section>
+
+<section class="appel">
+<div class="appel-fond" aria-hidden="true"><img src="assets/img/loadscreen.webp" alt="" loading="lazy"></div>
+<div data-rv><p class="sur trait">Nous rejoindre</p><h2>Bienvenue <em>au Sud.</em></h2><p class="lead">Lance FiveM, connecte-toi en un clic et rejoins le Discord pour suivre les annonces.</p><div class="actions"><a class="btn btn-p" href="https://cfx.re/join/5oodg36"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>Rejoindre le serveur</a><a class="btn btn-s" href="https://discord.gg/paladinsrp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.7 19.7 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.6 19.6 0 0 0 6-3c.5-5.2-.8-9.8-3.6-13.8ZM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Rejoindre Discord</a><a class="btn btn-s" href="reglement.html">Lire le règlement</a></div></div>
+</section>
 </main>
 <footer class="pied">
-  <nav aria-label="Pied de page"><a href="lore.html">Le lore</a><a href="serveur.html">Le serveur</a><a href="boutique.html">Boutique</a><a href="reglement.html">Règlement</a><a href="https://discord.gg/paladinsrp" target="_blank" rel="noopener">Discord</a></nav>
-  <p>PaladinsRP n'est affilié ni à Rockstar Games ni à Take-Two Interactive.</p>
+  <div class="pied-haut">
+    <div class="pied-marque"><a href="index.html" class="site-logo"><img src="assets/img/logo.webp" alt=""><span>Paladins<b>RP</b></span></a><p>Serveur GTA RP français. Accès libre, mentalité whitelist. Au Sud du mur, tout s'achète.</p><a class="btn btn-p btn-petit" href="https://discord.gg/paladinsrp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.7 19.7 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.6 19.6 0 0 0 6-3c.5-5.2-.8-9.8-3.6-13.8ZM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Rejoindre le Discord</a></div>
+    <nav class="pied-col" aria-label="Découvrir"><h4>Découvrir</h4><a href="index.html">Accueil</a><a href="lore.html">Le lore</a><a href="serveur.html">Le serveur</a></nav>
+    <nav class="pied-col" aria-label="Communauté"><h4>Communauté</h4><a href="boutique.html">Boutique</a><a href="reglement.html">Règlement</a><a href="https://discord.gg/paladinsrp" target="_blank" rel="noopener">Discord</a></nav>
+  </div>
+  <div class="pied-bas"><p>© 2026 PaladinsRP. Tous droits réservés.</p><p>PaladinsRP n'est affilié ni à Rockstar Games ni à Take-Two Interactive.</p></div>
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="assets/js/main.js?v=2"></script>
+<script src="assets/js/main.js?v=4"></script>
 </body>
 </html>

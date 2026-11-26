@@ -1,13 +1,21 @@
 (function () {
-  // Menu mobile
+  // En-tête : plein au défilement
+  var entete = document.querySelector('.site-nav');
+  var majEntete = function () { if (entete) entete.classList.toggle('scrolled', window.scrollY > 30); };
+  majEntete();
+  window.addEventListener('scroll', majEntete, { passive: true });
+
+  // Menu mobile plein écran
   var burger = document.querySelector('.burger');
-  var liens = document.querySelector('.site-liens');
   if (burger) {
-    burger.addEventListener('click', function () {
-      var ouvert = liens.classList.toggle('ouvert');
-      burger.setAttribute('aria-expanded', ouvert);
-      burger.textContent = ouvert ? 'FERMER' : 'MENU';
-    });
+    var basculer = function (ouvrir) {
+      document.body.classList.toggle('menu-ouvert', ouvrir);
+      burger.setAttribute('aria-expanded', ouvrir);
+      burger.setAttribute('aria-label', ouvrir ? 'Fermer le menu' : 'Ouvrir le menu');
+    };
+    burger.addEventListener('click', function () { basculer(!document.body.classList.contains('menu-ouvert')); });
+    document.querySelectorAll('.site-liens a').forEach(function (a) { a.addEventListener('click', function () { basculer(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') basculer(false); });
   }
 
   // Onglets des Cartes
@@ -120,19 +128,33 @@
   // Hero : entrée au ralenti, puis sortie liée au défilement
   if (document.querySelector('.hero')) {
     gsap.timeline({ defaults: { ease: 'expo.out', duration: 2.2 } })
-      .from('.hero-ligne', { scaleX: 0, duration: 2.8, ease: 'power3.inOut' }, 0)
       .from('.hero-lumiere', { opacity: 0, scale: 0.75, duration: 3.2, ease: 'power2.out' }, 0)
+      .from('.hero-fond .g', { opacity: 0, x: -60, duration: 2.6 }, 0.2)
+      .from('.hero-fond .d', { opacity: 0, x: 60, duration: 2.6 }, 0.35)
       .from('.hero-logo', { opacity: 0, scale: 0.9, y: 22 }, 0.35)
       .from('.hero .sur', { opacity: 0, y: 16 }, 0.6)
-      .from('.hero h1 span, .hero h1 em', { opacity: 0, y: 50, stagger: 0.22 }, 0.7)
-      .from('.hero .lead', { opacity: 0, y: 22 }, 1.25)
-      .from('.hero .actions', { opacity: 0, y: 22 }, 1.45)
+      .from('.hero h1', { opacity: 0, y: 50 }, 0.7)
+      .from('.hero .lead', { opacity: 0, y: 22 }, 1.15)
+      .from('.hero .actions', { opacity: 0, y: 22 }, 1.35)
+      .from('.hero-stats li', { opacity: 0, y: 24, stagger: 0.1 }, 1.5)
       .from('.defiler', { opacity: 0, duration: 1.6 }, 1.9);
     var sortie = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: LENT };
     gsap.to('.hero-c', { y: -90, opacity: 0, scale: 0.96, ease: 'none', scrollTrigger: sortie });
     gsap.to('.hero-lumiere', { scale: 1.3, ease: 'none', scrollTrigger: sortie });
-    gsap.to('.hero-ligne', { y: 40, opacity: 0.25, ease: 'none', scrollTrigger: sortie });
+    gsap.to('.hero-fond', { y: 80, opacity: 0.4, ease: 'none', scrollTrigger: sortie });
+    // Chiffres qui défilent
+    document.querySelectorAll('[data-compte]').forEach(function (b) {
+      var fin = +b.getAttribute('data-compte'), suf = b.getAttribute('data-suffixe') || '', o = { v: 0 };
+      gsap.to(o, { v: fin, duration: 2.4, delay: 1.6, ease: 'power3.out', onUpdate: function () {
+        b.textContent = Math.round(o.v).toLocaleString('fr-FR').replace(/ /g, ' ') + suf;
+      } });
+    });
   }
+
+  // Duo et cadre : léger zoom au défilement
+  gsap.utils.toArray('.cadre img, .duo-item img, .appel-fond img').forEach(function (img) {
+    gsap.fromTo(img, { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: LENT } });
+  });
 
   // Manifeste : les mots s'allument un par un
   document.querySelectorAll('[data-mots]').forEach(function (bloc) {
