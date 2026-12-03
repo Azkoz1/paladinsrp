@@ -1,4 +1,11 @@
 (function () {
+  // Anti-clickjacking : le site ne s'affiche pas dans le cadre d'un autre site
+  if (window.top !== window.self) {
+    document.documentElement.style.display = 'none';
+    try { window.top.location = window.self.location.href; } catch (e) {}
+    return;
+  }
+
   // En-tête : plein au défilement
   var entete = document.querySelector('.site-nav');
   var majEntete = function () { if (entete) entete.classList.toggle('scrolled', window.scrollY > 30); };
@@ -162,7 +169,7 @@
     bloc.childNodes.forEach(function (n) {
       var fort = n.nodeType === 1;
       n.textContent.split(/\s+/).filter(Boolean).forEach(function (mot) {
-        html += '<span class="m' + (fort ? ' fort' : '') + '">' + mot + '</span> ';
+        html += '<span class="m' + (fort ? ' fort' : '') + '">' + mot.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }) + '</span> ';
       });
     });
     bloc.setAttribute('aria-label', bloc.textContent.replace(/\s+/g, ' ').trim());

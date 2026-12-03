@@ -202,7 +202,9 @@
     $('ficheImg').classList.toggle('contenu', estVip(p));
     $('ficheSur').textContent = estVip(p) ? 'Abonnement mensuel' : 'Pack de coins';
     $('ficheTitre').textContent = libelle(p);
-    $('ficheDesc').innerHTML = f.desc || p.description || '';
+    // texte maison (FICHES) en HTML ; description venue de Tebex = texte seul (pas de HTML injecté)
+    if (f.desc) $('ficheDesc').innerHTML = f.desc;
+    else $('ficheDesc').textContent = new DOMParser().parseFromString(p.description || '', 'text/html').body.textContent || '';
     $('fichePrix').outerHTML = blocPrix(p).replace('class="prix"', 'class="prix" id="fichePrix"');
     $('fiche').hidden = false;
     document.body.style.overflow = 'hidden';
@@ -241,7 +243,7 @@
       if (!b.username) {
         var retour = PAGE + '?ajout=' + encodeURIComponent(id);
         return api('/accounts/' + TOKEN + '/baskets/' + b.ident + '/auth?returnUrl=' + encodeURIComponent(retour)).then(function (liens) {
-          var l = [].concat(liens).flat().filter(function (x) { return x && x.url; });
+          var l = [].concat(liens).flat().filter(function (x) { return x && /^https:\/\//.test(x.url); });
           if (l.length) { toast('Connexion à ton compte Cfx.re…'); location.href = l[0].url; return; }
           throw new Error('Connexion Cfx.re indisponible');
         });
@@ -330,7 +332,7 @@
       Tebex.checkout.on('payment:complete', paye);
       fermer();
       Tebex.checkout.launch();
-    } else if (b.links && b.links.checkout) {
+    } else if (b.links && /^https:\/\/[a-z0-9.-]+\.tebex\.io\//.test(b.links.checkout)) {
       location.href = b.links.checkout;
     }
   }
@@ -367,7 +369,7 @@
   chargerCatalogue().then(function () {
     if (etat.horsLigne) return;
     var params = new URLSearchParams(location.search);
-    var ajout = params.get('ajout');
+    var ajout = /^\d{1,12}$/.test(params.get('ajout') || '') ? params.get('ajout') : null;
     var ok = params.get('paye');
     if (ajout || ok) history.replaceState(null, '', PAGE);
     if (ok) { paye(); return; }
